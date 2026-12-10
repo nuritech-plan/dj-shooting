@@ -86,7 +86,7 @@ h2{font-size:30px;font-weight:800}.center,.lead{text-align:center}.lead{color:va
 /* part4 */
 .line{border:0;flex-wrap:nowrap}.rule{flex:1;height:1px;background:var(--line)}
 .arrows{display:flex}.arrows button{width:34px;height:34px;border:1px solid var(--line)}
-.gal>li{width:calc((100% - 42px)/4)}.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--bg)}
+.gal>li{width:calc((100% - 42px)/4)}.gal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--bg)}
 .gal b{display:block;margin-top:12px;font-size:16px}.gal span{font-size:13px;color:var(--gray)}
 
 /* part5 */
@@ -127,3 +127,33 @@ address{font-style:normal}address em{display:inline-block;width:1px;height:11px;
  address em{display:block;width:0;height:0;margin:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.stats svg{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* PC 크기 : 대한체육회 메인 스크린샷(폭 2272px) 실측 기준 */
+@media (min-width:1200px){
+ :root{--hh:140px}
+ #header.solid{--hh:120px}
+ .head,.gnb-top{height:var(--hh)}.gnb-top{line-height:var(--hh);font-size:21px}
+ .gnb{grid-template-columns:repeat(5,130px)}.gnb-sub{top:var(--hh);width:130px;font-size:15px;letter-spacing:-.04em}.gnb-bg{top:var(--hh);height:280px}
+ .logo .mark{width:56px;height:56px}.logo b{font-size:30px}.logo small{font-size:9.5px}.logo{width:240px}
+ .util{width:240px;justify-content:flex-end;gap:16px}.util svg{width:30px;height:30px}.util button{width:36px}.util button:last-child{margin-right:-4px}
+ .hero{height:1048px}.hero .inner{padding-top:183px}
+ .search{height:50px;border:3px solid #1d63bd;margin-bottom:49px}.search input{font-size:18px}.search button{font-size:16px;padding:0 20px}
+ .copy{min-height:218px}.copy .en{font-size:26px}.copy h1{font-size:66px;line-height:1.2;margin-top:12px}
+ .stats{margin:40px 0 44px}.stats li{width:162px;height:188px;padding:24px 8px 0}.stats svg{display:block;width:70px;height:70px;margin:0 auto 14px}
+ .stats strong{font-size:27px;line-height:1.2}.stats span{font-size:18px;font-weight:700}
+ .ctrl{gap:12px;font-size:22px}.ctrl button{width:48px;height:48px;border:2px solid #fff9}
+ .sec{padding-top:100px}h2{font-size:38px}.lead{font-size:22px;margin:10px 0 28px}
+ .sec-head{padding-bottom:28px;border-bottom-width:3px}.line{border:0}.tabs button{min-width:98px;height:42px;font-size:18px}
+ .more{font-size:18px;gap:16px}.more i{width:47px;height:47px}
+ .quick{height:276px;border-radius:20px;padding:36px 16px 24px}.q-title{font-size:25px}.quick svg{width:90px;height:90px}.q-desc{font-size:17px}.q-go{font-size:14px}
+ .news{column-gap:148px}.news a{padding:44px 0 40px}.news em{font-size:18px}.news b{font-size:24px;margin:8px 0 32px}.news time{font-size:19px}
+ .sch-head{margin-top:80px}select{height:42px;min-width:138px;font-size:18px}
+ .sch{gap:27px;padding-top:44px}.sch>li{width:calc((100% - 81px)/4);min-height:296px;border-radius:20px;padding:30px 20px}
+ .sch .type{width:110px;height:98px;display:grid;place-items:center;font-size:19px}.sch .dday{font-size:20px}.sch b{font-size:22px}.sch span{font-size:19px}
+ .pager{font-size:16px;margin-top:28px}
+ .arrows button{width:35px;height:35px}.gal{gap:36px;padding-top:40px}.gal>li{width:calc((100% - 108px)/4)}.gal b{font-size:22px;margin-top:20px}.gal span{font-size:18px}
+ .banner-sec{padding-bottom:110px}.orgs{gap:20px;padding-top:36px}.orgs a{height:120px}.orgs b{font-size:22px}.orgs small{font-size:14px}
+ .foot-map{padding:90px 0}.map-col strong{font-size:22px;margin-bottom:20px}.map-col li{font-size:17px;padding:6px 0}
+ .foot-info{padding:60px 0;font-size:16px}.foot-info .logo{width:max-content}.policy{margin:14px 0 36px}
+}
