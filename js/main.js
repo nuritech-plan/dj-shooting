@@ -21,6 +21,21 @@
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
   $('#top').onclick = () => scrollTo({top:0});
 
+  /* 상단 서브메뉴 : 메인메뉴에 올리면 열리고, 흰 영역(헤더 전체)을 벗어나야 닫힘 */
+  const header = $('#header'), gnb = $('.gnb');
+  let closeTimer;
+  const gnbOpen = on => {
+    clearTimeout(closeTimer);
+    if (on) header.classList.add('open');
+    else closeTimer = setTimeout(() => header.classList.remove('open'), 150);
+  };
+  $$('.gnb-item').forEach(li => li.addEventListener('mouseenter', () => gnbOpen(true)));
+  header.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+  header.addEventListener('mouseleave', () => gnbOpen(false));
+  gnb.addEventListener('focusin', () => gnbOpen(true));
+  gnb.addEventListener('focusout', e => { if (!gnb.contains(e.relatedTarget)) gnbOpen(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') header.classList.remove('open'); });
+
   /* 전체메뉴 */
   const menu = open => {
     $('#allMenu').hidden = !open;

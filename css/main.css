@@ -25,7 +25,14 @@ nav{flex:1}.gnb{display:grid;grid-template-columns:repeat(5,170px);justify-conte
 .gnb-sub{position:absolute;top:88px;width:170px;padding:16px 0;text-align:center;font-size:15px;color:var(--ink);visibility:hidden;opacity:0;z-index:2}
 .gnb-sub a{display:block;padding:7px 4px}.gnb-sub a:hover{color:var(--blue);font-weight:700}
 .gnb-bg{position:absolute;top:88px;left:0;right:0;height:260px;background:#fff;border-top:1px solid var(--line);box-shadow:0 12px 20px #0001;visibility:hidden;opacity:0}
-#header:has(nav:hover) :is(.gnb-sub,.gnb-bg),#header:has(nav:focus-within) :is(.gnb-sub,.gnb-bg){visibility:visible;opacity:1}
+/* 열림 순서 : 상단바 흰색(0.15초) → 서브메뉴 / 닫힘 순서 : 서브메뉴 → 상단바 */
+#header{transition:background-color .15s .14s,color .15s .14s}
+#header.solid,#header:hover,#header:focus-within,#header.open{transition-delay:0s}
+#header.open{background:#fff;color:var(--ink)}
+.gnb-sub{transform:translateY(-8px);transition:opacity .14s,transform .14s,visibility 0s .14s}
+.gnb-bg{clip-path:inset(0 0 100% 0);transition:clip-path .16s,opacity .16s,visibility 0s .16s}
+#header.open .gnb-sub{visibility:visible;opacity:1;transform:none;transition:opacity .24s .22s,transform .24s .22s,visibility 0s .22s}
+#header.open .gnb-bg{visibility:visible;opacity:1;clip-path:inset(0 0 -40px 0);transition:clip-path .28s .16s,opacity .1s .16s,visibility 0s .16s}
 .util{display:flex;gap:6px}.util button{width:40px;height:40px;display:grid;place-items:center}
 .util svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 #allMenu{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;overflow:auto;padding:30px 0}
