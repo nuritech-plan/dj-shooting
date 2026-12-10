@@ -1,5 +1,6 @@
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let toastTimer;
   function toast(msg){
@@ -91,8 +92,71 @@
   news('전체'); schedule();
 
   /* 가로 슬라이드 버튼 */
-  $$('[data-target]').forEach(b => b.onclick = () => {
+  $$('[data-target]:not([data-target="banList"])').forEach(b => b.onclick = () => {
     const el = document.getElementById(b.dataset.target);
     el.scrollBy({left: +b.dataset.dir * el.clientWidth * .8, behavior:'smooth'});
   });
+
+  /* 배너존 자동 넘김 */
+  const ban = $('#banList');
+  let banTimer = null, banOn = !still, banHold = false;
+  const banMove = dir => {
+    const step = ban.firstElementChild.getBoundingClientRect().width + 20;
+    const max = ban.scrollWidth - ban.clientWidth;
+    let x = ban.scrollLeft + dir * step;
+    if (dir > 0 && ban.scrollLeft >= max - 5) x = 0;
+    if (dir < 0 && ban.scrollLeft <= 5) x = max;
+    ban.scrollTo({left:x, behavior:'smooth'});
+  };
+  const banState = () => {
+    $('#banPlay').textContent = banOn ? '❚❚' : '▶';
+    $('#banPlay').setAttribute('aria-label', banOn ? '배너 자동넘김 정지' : '배너 자동넘김 시작');
+  };
+  $$('[data-target="banList"]').forEach(b => b.onclick = () => banMove(+b.dataset.dir));
+  $('#banPlay').onclick = () => { banOn = !banOn; banState(); };
+  ban.onmouseenter = ban.onfocusin = () => banHold = true;
+  ban.onmouseleave = ban.onfocusout = () => banHold = false;
+  banTimer = setInterval(() => { if (banOn && !banHold) banMove(1); }, 3500);
+  banState();
+
+  /* 스크롤 등장 효과 : [묶음, 대상, 효과(번갈아 적용), 간격ms] */
+  if (!still && 'IntersectionObserver' in window) {
+    const FX = [
+      ['.quick-sec .inner', 'h2,.lead', ['sway'], 120],
+      ['.quick-list', '.q', ['left','up','up','right'], 110],
+      ['.sec-head', 'h2', ['sway'], 0],
+      ['.sec-head', '.tabs,.more,select,.arrows', ['right'], 90],
+      ['#newsList', 'li', ['left','right'], 120],
+      ['#schList', 'li', ['right'], 110],
+      ['#galList', 'li', ['up','zoom'], 130],
+      ['.ban-head', 'h2', ['sway'], 0],
+      ['#banList', 'li', ['right'], 130],
+      ['.p-row', 'h3', ['left'], 0],
+      ['.p-row ul', 'li', ['zoom'], 80],
+      ['.foot-map .sitemap', '.map-col', ['up'], 110],
+      ['.foot-info .inner', '.logo,address,.policy', ['left'], 100]
+    ];
+    const jobs = new Map();
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      jobs.get(en.target).forEach(([el, name, delay]) => {
+        el.style.animationDelay = delay + 'ms';
+        el.classList.replace('fx-wait', 'fx-' + name);
+        el.addEventListener('animationend', function end(e){
+          if (e.target !== el) return;
+          el.classList.remove('fx-' + name); el.style.animationDelay = '';
+          el.removeEventListener('animationend', end);
+        });
+      });
+    }), {threshold:0, rootMargin:'0px 0px -60px 0px'});
+    FX.forEach(([group, target, names, gap]) => $$(group).forEach(g => {
+      const list = [...g.querySelectorAll(target)].map((el, i) => {
+        el.classList.add('fx-wait');
+        return [el, names[i % names.length], i * gap];
+      });
+      jobs.set(g, (jobs.get(g) || []).concat(list));
+    }));
+    jobs.forEach((_, g) => io.observe(g));
+  }
 })();
