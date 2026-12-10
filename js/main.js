@@ -21,20 +21,19 @@
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
   $('#top').onclick = () => scrollTo({top:0});
 
-  /* 상단 서브메뉴 : 메인메뉴에 올리면 열리고, 흰 영역(헤더 전체)을 벗어나야 닫힘 */
-  const header = $('#header'), gnb = $('.gnb');
-  let closeTimer;
-  const gnbOpen = on => {
-    clearTimeout(closeTimer);
-    if (on) header.classList.add('open');
-    else closeTimer = setTimeout(() => header.classList.remove('open'), 150);
+  /* 상단 메가메뉴 : 올리는 즉시 열리고, 흰 영역(헤더+메뉴판)을 벗어나면 닫힘 */
+  const header = $('#header'), gnb = $('.gnb'), items = $$('.gnb-item');
+  const gnbOpen = li => {
+    header.classList.toggle('open', !!li);
+    items.forEach(x => x.classList.toggle('on', x === li));
   };
-  $$('.gnb-item').forEach(li => li.addEventListener('mouseenter', () => gnbOpen(true)));
-  header.addEventListener('mouseenter', () => clearTimeout(closeTimer));
-  header.addEventListener('mouseleave', () => gnbOpen(false));
-  gnb.addEventListener('focusin', () => gnbOpen(true));
-  gnb.addEventListener('focusout', e => { if (!gnb.contains(e.relatedTarget)) gnbOpen(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') header.classList.remove('open'); });
+  items.forEach(li => {
+    li.addEventListener('mouseenter', () => gnbOpen(li));
+    li.addEventListener('focusin', () => gnbOpen(li));
+  });
+  header.addEventListener('mouseleave', () => gnbOpen(null));
+  gnb.addEventListener('focusout', e => { if (!gnb.contains(e.relatedTarget)) gnbOpen(null); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') gnbOpen(null); });
 
   /* 전체메뉴 */
   const menu = open => {
@@ -73,7 +72,7 @@
   function news(cat){
     const list = NEWS.filter(n => cat === '전체' || n.cat === cat).slice(0, 4);
     $('#newsList').innerHTML = list.length ? list.map(n =>
-      `<li><a href="#" data-page="community/view.html"><em>${n.cat}</em><b>${n.title}</b><time datetime="${n.date}">${dot(n.date)}</time></a></li>`
+      `<li><a href="#" data-page="community/view.html" title="${n.title} 페이지 이동"><em>${n.cat}</em><b>${n.title}</b><time datetime="${n.date}">${dot(n.date)}</time></a></li>`
     ).join('') : '<li class="empty">등록된 게시물이 없습니다.</li>';
   }
 
