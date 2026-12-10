@@ -1,1 +1,119 @@
-1
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대전사격연맹</title>
+<meta name="description" content="대전사격연맹 공식 홈페이지">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header id="header">
+ <div class="inner head">
+  <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="3.5" fill="#f0522d"/></svg><span><b>대전사격연맹</b><small>DAEJEON SHOOTING FEDERATION</small></span></a>
+  <nav aria-label="주 메뉴"><ul class="gnb"><li class="gnb-item"><a href="#" data-page="about/greeting.html" class="gnb-top">연맹소개</a><ul class="gnb-sub"><li><a href="#" data-page="about/greeting.html">인사말</a></li><li><a href="#" data-page="about/organization.html">조직구성(임원소개)</a></li><li><a href="#" data-page="about/history.html">주요연혁</a></li><li><a href="#" data-page="about/rules.html">정관 및 규정</a></li><li><a href="#" data-page="about/sponsor.html">후원안내</a></li><li><a href="#" data-page="about/location.html">위치 및 연락처</a></li></ul></li><li class="gnb-item"><a href="#" data-page="shooting/events.html" class="gnb-top">사격소개</a><ul class="gnb-sub"><li><a href="#" data-page="shooting/events.html">종목소개</a></li><li><a href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="새 창 열림">전국현황 <span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="새 창 열림">기록현황 <span class="ext" aria-hidden="true">↗</span></a></li><li><a href="#" data-page="shooting/range.html">사격장안내</a></li></ul></li><li class="gnb-item"><a href="#" data-page="athletes/school.html" class="gnb-top">선수현황</a><ul class="gnb-sub"><li><a href="#" data-page="athletes/school.html">초/중/고교</a></li><li><a href="#" data-page="athletes/general.html">대학/실업/기타</a></li></ul></li><li class="gnb-item"><a href="#" data-page="match/schedule.html" class="gnb-top">대회정보</a><ul class="gnb-sub"><li><a href="#" data-page="match/schedule.html">대회일정</a></li><li><a href="#" data-page="match/result.html">경기결과</a></li></ul></li><li class="gnb-item"><a href="#" data-page="community/notice.html" class="gnb-top">커뮤니티</a><ul class="gnb-sub"><li><a href="#" data-page="community/notice.html">공지사항</a></li><li><a href="#" data-page="community/gallery.html">갤러리</a></li><li><a href="#" data-page="community/archive.html">자료실</a></li></ul></li></ul></nav>
+  <div class="util">
+   <button type="button" id="btnSearch" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+   <button type="button" id="btnMenu" aria-label="전체메뉴 열기" aria-expanded="false" aria-controls="allMenu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+ </div>
+ <div class="gnb-bg"></div>
+</header>
+<div id="allMenu" hidden role="dialog" aria-modal="true" aria-label="전체메뉴">
+ <div class="inner"><div class="all-head"><strong>전체메뉴</strong><button type="button" id="btnClose" aria-label="닫기">✕</button></div><div class="sitemap"><div class="map-col"><strong>연맹소개</strong><ul><li><a href="#" data-page="about/greeting.html">인사말</a></li><li><a href="#" data-page="about/organization.html">조직구성(임원소개)</a></li><li><a href="#" data-page="about/history.html">주요연혁</a></li><li><a href="#" data-page="about/rules.html">정관 및 규정</a></li><li><a href="#" data-page="about/sponsor.html">후원안내</a></li><li><a href="#" data-page="about/location.html">위치 및 연락처</a></li></ul></div><div class="map-col"><strong>사격소개</strong><ul><li><a href="#" data-page="shooting/events.html">종목소개</a></li><li><a href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="새 창 열림">전국현황 <span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="새 창 열림">기록현황 <span class="ext" aria-hidden="true">↗</span></a></li><li><a href="#" data-page="shooting/range.html">사격장안내</a></li></ul></div><div class="map-col"><strong>선수현황</strong><ul><li><a href="#" data-page="athletes/school.html">초/중/고교</a></li><li><a href="#" data-page="athletes/general.html">대학/실업/기타</a></li></ul></div><div class="map-col"><strong>대회정보</strong><ul><li><a href="#" data-page="match/schedule.html">대회일정</a></li><li><a href="#" data-page="match/result.html">경기결과</a></li></ul></div><div class="map-col"><strong>커뮤니티</strong><ul><li><a href="#" data-page="community/notice.html">공지사항</a></li><li><a href="#" data-page="community/gallery.html">갤러리</a></li><li><a href="#" data-page="community/archive.html">자료실</a></li></ul></div></div></div>
+</div>
+
+<main id="main">
+<!-- 파트1 : 메인 -->
+<section class="hero" aria-label="메인 비주얼">
+ <div class="slide on" style="background-image:url(images/hero1.svg)"></div>
+ <div class="slide" style="background-image:url(images/hero2.svg)"></div>
+ <div class="inner">
+  <form class="search" role="search"><input id="q" type="search" placeholder="검색어를 입력하세요" aria-label="검색어"><button aria-label="검색">검색</button></form>
+  <div class="copy">
+   <p class="en">AIM HIGH, DAEJEON</p>
+   <h1>한 발의 집중,<br>대전 사격의 내일</h1>
+  </div>
+  <div class="copy" hidden>
+   <p class="en">FOCUS · RESPECT · SAFETY</p>
+   <h1>안전한 사격,<br>함께 크는 선수</h1>
+  </div>
+  <ul class="stats">
+   <li><strong>00</strong><span>등록선수(명)</span></li>
+   <li><strong>00</strong><span>소속팀(개)</span></li>
+   <li><strong>00</strong><span>연간 대회(회)</span></li>
+  </ul>
+  <div class="ctrl"><button type="button" data-dir="-1" aria-label="이전">‹</button><span><b id="cur">01</b> / 02</span><button type="button" data-dir="1" aria-label="다음">›</button><button type="button" id="play" aria-label="자동재생 정지">❚❚</button></div>
+ </div>
+</section>
+
+<!-- 파트2 : 주요 배너 -->
+<section class="sec quick-sec" aria-labelledby="h-quick">
+ <div class="inner">
+  <h2 id="h-quick" class="center">빠른 서비스</h2>
+  <p class="lead">선수와 지도자가 자주 찾는 서비스로 바로 이동합니다.</p>
+  <ul class="quick-list"><li><a class="quick q-reg" href="https://on.sports.or.kr/pinfo/index/sc000.do" target="_blank" rel="noopener" title="선수등록 새 창 열림">
+<span class="q-title">선수등록</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM6 40c0-8 6-13 14-13 3 0 6 1 8 2M36 28v14M29 35h14"/></svg>
+<span class="q-desc">선수·지도자·심판 등록</span><span class="q-go">스포츠지원포털 ↗</span></a></li><li><a class="quick q-apply" href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="참가신청 새 창 열림">
+<span class="q-title">참가신청</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8h-3v34h30V8h-3M17 5h14v8H17zM16 26l6 6 11-12"/></svg>
+<span class="q-desc">전국대회 참가신청</span><span class="q-go">대한사격연맹 ↗</span></a></li><li><a class="quick q-cert" href="https://on.sports.or.kr/" target="_blank" rel="noopener" title="증명서발급 새 창 열림">
+<span class="q-title">증명서발급</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h20l8 8v13M10 5v38h16M16 17h14M16 25h10M35 38a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM31 37v8l4-3 4 3v-8"/></svg>
+<span class="q-desc">경기실적·등록 증명서</span><span class="q-go">스포츠지원포털 ↗</span></a></li><li><a class="quick q-rec" href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="기록조회 새 창 열림">
+<span class="q-title">기록조회</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6v36h36M15 34v-9M24 34V16M33 34V22M15 17l9-9 9 6 9-8"/></svg>
+<span class="q-desc">대회별·선수별 기록</span><span class="q-go">대한사격연맹 ↗</span></a></li></ul>
+ </div>
+</section>
+
+<!-- 파트3 : What's New -->
+<section class="sec" aria-labelledby="h-news">
+ <div class="inner">
+  <div class="sec-head"><h2 id="h-news">What's New</h2>
+   <div class="tabs" id="newsTabs"><button type="button" class="on" data-v="전체">전체</button><button type="button" data-v="공지사항">공지사항</button><button type="button" data-v="대회안내">대회안내</button><button type="button" data-v="자료실">자료실</button></div>
+   <a class="more" href="#" data-page="community/notice.html">더보기 <i>→</i></a></div>
+  <ul class="news" id="newsList"></ul>
+
+  <div class="sec-head sch-head"><h2>대회일정</h2>
+   <select id="month" aria-label="월 선택"></select>
+   <div class="tabs" id="schTabs"><button type="button" class="on" data-v="전체">전체</button><button type="button" data-v="국내">국내</button><button type="button" data-v="시·도">시·도</button><button type="button" data-v="국제">국제</button></div>
+   <a class="more" href="#" data-page="match/schedule.html">더보기 <i>→</i></a></div>
+  <ul class="track sch" id="schList"></ul>
+  <div class="pager"><button type="button" data-target="schList" data-dir="-1">← Prev</button><span>/</span><button type="button" data-target="schList" data-dir="1">Next →</button></div>
+ </div>
+</section>
+
+<!-- 파트4 : 갤러리 -->
+<section class="sec" aria-labelledby="h-gal">
+ <div class="inner">
+  <div class="sec-head line"><h2 id="h-gal">갤러리</h2><span class="rule"></span>
+   <div class="arrows"><button type="button" data-target="galList" data-dir="-1" aria-label="이전">‹</button><button type="button" data-target="galList" data-dir="1" aria-label="다음">›</button></div></div>
+  <ul class="track gal" id="galList"><li class="g-card"><a href="#" data-page="community/gallery.html"><img src="images/g1.svg" alt="10m 공기소총 훈련 현장 (임시 이미지)" width="400" height="500" loading="lazy"><b>10m 공기소총 훈련 현장</b><span>훈련 · 사진 예정</span></a></li><li class="g-card"><a href="#" data-page="community/gallery.html"><img src="images/g2.svg" alt="25m 권총 경기 (임시 이미지)" width="400" height="500" loading="lazy"><b>25m 권총 경기</b><span>대회 · 사진 예정</span></a></li><li class="g-card"><a href="#" data-page="community/gallery.html"><img src="images/g3.svg" alt="학생선수 사격 교실 (임시 이미지)" width="400" height="500" loading="lazy"><b>학생선수 사격 교실</b><span>교육 · 사진 예정</span></a></li><li class="g-card"><a href="#" data-page="community/gallery.html"><img src="images/g4.svg" alt="클레이 사격 대회 (임시 이미지)" width="400" height="500" loading="lazy"><b>클레이 사격 대회</b><span>대회 · 사진 예정</span></a></li><li class="g-card"><a href="#" data-page="community/gallery.html"><img src="images/g5.svg" alt="시상식 (임시 이미지)" width="400" height="500" loading="lazy"><b>시상식</b><span>행사 · 사진 예정</span></a></li><li class="g-card"><a href="#" data-page="community/gallery.html"><img src="images/g6.svg" alt="연맹 정기총회 (임시 이미지)" width="400" height="500" loading="lazy"><b>연맹 정기총회</b><span>행사 · 사진 예정</span></a></li></ul>
+ </div>
+</section>
+
+<!-- 파트5 : 배너존(유관기관) -->
+<section class="sec banner-sec" aria-labelledby="h-ban">
+ <div class="inner">
+  <div class="sec-head"><h2 id="h-ban">유관기관</h2></div>
+  <ul class="orgs"><li><a href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="새 창 열림"><b>대한사격연맹</b><small>Korea Shooting Federation</small></a></li><li><a href="https://www.sports.or.kr" target="_blank" rel="noopener" title="새 창 열림"><b>대한체육회</b><small>Korean Sport &amp; Olympic Committee</small></a></li><li><a href="https://www.daejeon.go.kr" target="_blank" rel="noopener" title="새 창 열림"><b>대전광역시</b><small>Daejeon Metropolitan City</small></a></li><li><a href="https://www.dje.go.kr" target="_blank" rel="noopener" title="새 창 열림"><b>대전광역시교육청</b><small>Daejeon Office of Education</small></a></li><li><a href="https://www.mcst.go.kr" target="_blank" rel="noopener" title="새 창 열림"><b>문화체육관광부</b><small>MCST</small></a></li><li><a href="https://www.kspo.or.kr" target="_blank" rel="noopener" title="새 창 열림"><b>국민체육진흥공단</b><small>KSPO</small></a></li><li><a href="https://www.k-sec.or.kr" target="_blank" rel="noopener" title="새 창 열림"><b>스포츠윤리센터</b><small>Korea Sport Ethics Center</small></a></li><li><a href="https://www.issf-sports.org" target="_blank" rel="noopener" title="새 창 열림"><b>국제사격연맹</b><small>ISSF</small></a></li></ul>
+ </div>
+</section>
+</main>
+
+<!-- 파트6 : 하단 -->
+<footer>
+ <div class="foot-map"><div class="inner"><div class="sitemap"><div class="map-col"><strong>연맹소개</strong><ul><li><a href="#" data-page="about/greeting.html">인사말</a></li><li><a href="#" data-page="about/organization.html">조직구성(임원소개)</a></li><li><a href="#" data-page="about/history.html">주요연혁</a></li><li><a href="#" data-page="about/rules.html">정관 및 규정</a></li><li><a href="#" data-page="about/sponsor.html">후원안내</a></li><li><a href="#" data-page="about/location.html">위치 및 연락처</a></li></ul></div><div class="map-col"><strong>사격소개</strong><ul><li><a href="#" data-page="shooting/events.html">종목소개</a></li><li><a href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="새 창 열림">전국현황 <span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="새 창 열림">기록현황 <span class="ext" aria-hidden="true">↗</span></a></li><li><a href="#" data-page="shooting/range.html">사격장안내</a></li></ul></div><div class="map-col"><strong>선수현황</strong><ul><li><a href="#" data-page="athletes/school.html">초/중/고교</a></li><li><a href="#" data-page="athletes/general.html">대학/실업/기타</a></li></ul></div><div class="map-col"><strong>대회정보</strong><ul><li><a href="#" data-page="match/schedule.html">대회일정</a></li><li><a href="#" data-page="match/result.html">경기결과</a></li></ul></div><div class="map-col"><strong>커뮤니티</strong><ul><li><a href="#" data-page="community/notice.html">공지사항</a></li><li><a href="#" data-page="community/gallery.html">갤러리</a></li><li><a href="#" data-page="community/archive.html">자료실</a></li></ul></div></div></div></div>
+ <div class="foot-info"><div class="inner">
+  <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="3.5" fill="#f0522d"/></svg><span><b>대전사격연맹</b><small>DAEJEON SHOOTING FEDERATION</small></span></a>
+  <address>(우편번호 : 입력 예정) 대전광역시 ○○구 ○○로 00 <em></em> 대표전화 042-000-0000 <em></em> 팩스 042-000-0000 <em></em> 이메일 입력 예정</address>
+  <ul class="policy"><li><a href="#" data-page="privacy.html"><b>개인정보처리방침</b></a></li><li><a href="#" data-page="terms.html">이용약관</a></li><li><a href="#" data-page="email.html">이메일 무단수집거부</a></li></ul>
+  <p class="copyright">© 대전사격연맹. All rights reserved.</p>
+ </div></div>
+</footer>
+<button type="button" id="top" aria-label="맨 위로">↑<br>TOP</button>
+<div id="toast" role="status"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
