@@ -183,3 +183,92 @@
     jobs.forEach((_, g) => { hide(g); io.observe(g); });
   }
 })();
+
+/* 집중선 · 회전 배경 */
+(() => {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED = { idle: 1, max: 14, line: .018, turn: .012 };   // 속도 조절값
+
+  /* 1) 집중선 */
+  const cv = document.createElement('canvas');
+  cv.className = 'focus-lines'; cv.setAttribute('aria-hidden', 'true');
+  hero.insertBefore(cv, hero.querySelector('.inner'));
+  const g = cv.getContext('2d');
+  const lines = Array.from({ length: 150 }, (_, i) => ({
+    a: (i + Math.random() * .8) / 150 * Math.PI * 2, p: Math.random(),
+    len: .12 + Math.random() * .22, w: .002 + Math.random() * .006,
+    o: .06 + Math.random() * .15, s: .6 + Math.random() * .9
+  }));
+  let W = 0, H = 0, turn = 0, boost = 0, seen = true;
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 1.5);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  };
+  const paint = dt => {
+    const cx = W * (W >= 1200 ? .4 : .5), cy = H * .5, R = Math.hypot(Math.max(cx, W - cx), H / 2);
+    const v = SPEED.idle + boost;
+    turn += SPEED.turn * dt * v;
+    g.clearRect(0, 0, W, H);
+    for (const l of lines) {
+      l.p = (l.p + SPEED.line * dt * v * l.s) % 1;
+      const r0 = R * (1.05 - l.p * .75), r1 = r0 + R * l.len * (1 + boost * .09), a = l.a + turn;
+      const fade = Math.min(1, l.p * 5, (1 - l.p) * 4);
+      g.fillStyle = `rgba(255,255,255,${(l.o * fade * (1 + boost * .05)).toFixed(3)})`;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      g.lineTo(cx + Math.cos(a - l.w) * r1, cy + Math.sin(a - l.w) * r1);
+      g.lineTo(cx + Math.cos(a + l.w) * r1, cy + Math.sin(a + l.w) * r1);
+      g.fill();
+    }
+  };
+
+  /* 2) 회전 배경 : 표적지, 조준경 */
+  const C = (r, extra = '') => `<circle cx="100" cy="100" r="${r}" ${extra}/>`;
+  const ticks = (n, r1, r2) => Array.from({ length: n }, (_, i) =>
+    `<path d="M100 ${100 - r2}V${100 - r1}" transform="rotate(${i * 360 / n} 100 100)"/>`).join('');
+  const ART = {
+    target: [96, 82, 68, 54, 40].map(r => C(r)).join('') + C(26, 'fill="currentColor"') +
+      [1, 2, 3, 4, 5].map(i => `<text x="100" y="${100 - 21 - i * 14}" font-size="7" fill="currentColor" stroke="none" text-anchor="middle">${9 - i}</text>`).join('') +
+      '<g fill="currentColor" stroke="none"><circle cx="137" cy="79" r="4"/><circle cx="71" cy="132" r="4"/><circle cx="128" cy="141" r="4"/></g>',
+    scope: C(96, 'stroke-dasharray="46 14"') + C(80) + C(48, 'stroke-dasharray="3 7"') + C(9) + ticks(60, 80, 87) +
+      '<path d="M100 4V70M100 130v66M4 100h66M130 100h66" stroke-width="2"/>'
+  };
+  const PLACE = [   // [섹션 번호, 모양, 위치, 색, 회전 방향·배율]
+    [0, 'scope', 'left:-250px;top:0', '', .22],
+    [1, 'target', 'right:-230px;top:30px', 'red', -.18],
+    [1, 'scope', 'left:-290px;bottom:0', 'teal', .15],
+    [2, 'target', 'left:-220px;top:40px', '', .2],
+    [3, 'scope', 'right:-250px;top:20px', 'red', -.24]
+  ];
+  const secs = document.querySelectorAll('.hero ~ .sec');
+  const decos = PLACE.filter(p => secs[p[0]]).map(([i, kind, pos, color, k]) => {
+    const d = document.createElement('div');
+    d.className = 'deco ' + color; d.style.cssText = pos; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">${ART[kind]}</svg>`;
+    secs[i].prepend(d);
+    return { el: d.firstChild, k };
+  });
+
+  size();
+  addEventListener('resize', () => { size(); if (still) paint(0); });
+  if (still) { paint(0); return; }   // 운영체제 '동작 줄이기' 설정 시 정지 화면
+  new IntersectionObserver(e => seen = e[0].isIntersecting).observe(hero);
+
+  let last = performance.now(), lastY = scrollY, smooth = scrollY;
+  const frame = now => {
+    const dt = Math.min(.05, (now - last) / 1000) || .016; last = now;
+    const moved = Math.abs(scrollY - lastY); lastY = scrollY;
+    boost = Math.min(SPEED.max, Math.max(boost * Math.pow(.08, dt), moved * .35));
+    if (seen) paint(dt);
+    if (Math.abs(scrollY - smooth) > .3) {
+      smooth += (scrollY - smooth) * Math.min(1, dt * 7);
+      decos.forEach(d => d.el.style.transform = `rotate(${(smooth * d.k).toFixed(2)}deg)`);
+    }
+    requestAnimationFrame(frame);
+  };
+  decos.forEach(d => d.el.style.transform = `rotate(${(smooth * d.k).toFixed(2)}deg)`);
+  requestAnimationFrame(frame);
+})();

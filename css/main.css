@@ -265,3 +265,13 @@ main,footer{overflow-x:clip}
 .sch>li.t-world .type{background-color:#e4f5f3}.sch>li.t-world .type::before{background-image:url(../images/sch_world.svg)}
 .sch>li:hover .type{background-color:var(--blue);color:#fff;text-shadow:0 1px 4px #0008}
 .sch>li:hover .type::before{filter:brightness(0) invert(1);opacity:.35}
+
+/* 메인 슬라이드 집중선 */
+.focus-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;filter:blur(1.6px)}
+.hero>.inner{position:relative;z-index:2}
+/* 스크롤하면 도는 배경 */
+.hero~.sec{position:relative;isolation:isolate;overflow-x:clip}
+.deco{position:absolute;z-index:-1;width:560px;height:560px;pointer-events:none;color:#14488f;opacity:.11}
+.deco svg{width:100%;height:100%;will-change:transform}
+.deco.red{color:#f0522d;opacity:.12}.deco.teal{color:#08807a;opacity:.13}
+@media (max-width:1199px){.deco{width:300px;height:300px}}
