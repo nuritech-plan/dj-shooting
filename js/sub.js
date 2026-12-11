@@ -1,0 +1,42 @@
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const dot = d => d.replaceAll('-', '.');
+
+  /* 위치 경로 드롭다운 : 하나만 열기, 바깥 클릭 시 닫기 */
+  const drops = $$('.crumb details');
+  document.addEventListener('click', e => drops.forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+  addEventListener('keydown', e => { if (e.key === 'Escape') drops.forEach(d => d.open = false); });
+
+  $$('[data-soon]').forEach(b => b.onclick = () => {
+    const t = $('#toast'); t.textContent = '파일은 준비 중입니다.'; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  });
+
+  /* 공지사항 / 자료실 */
+  const board = $('[data-board]');
+  if (board) {
+    const rows = NEWS.filter(n => board.dataset.board === 'archive' ? n.cat === '자료실' : n.cat !== '자료실');
+    const draw = q => {
+      const list = rows.filter(n => n.title.includes(q));
+      $('#count').textContent = list.length;
+      $('#boardBody').innerHTML = list.length ? list.map((n, i) =>
+        `<tr><td data-th="번호">${list.length - i}</td><td data-th="구분">${n.cat}</td><td data-th="제목" class="left"><a href="#" data-page="community/view.html" title="${n.title} 페이지 이동">${n.title}</a></td><td data-th="등록일">${dot(n.date)}</td></tr>`
+      ).join('') : '<tr><td colspan="4">검색 결과가 없습니다.</td></tr>';
+    };
+    $('#boardSearch').onsubmit = e => { e.preventDefault(); draw($('#bq').value.trim()); };
+    draw('');
+  }
+
+  /* 대회일정 */
+  if ($('#schBody')) {
+    const draw = type => {
+      const list = SCHEDULE.filter(s => type === '전체' || s.type === type);
+      $('#schBody').innerHTML = list.map(s =>
+        `<tr><td data-th="구분">${s.type}</td><td data-th="대회명">${s.title}</td><td data-th="기간">${dot(s.start)} ~ ${dot(s.end)}</td><td data-th="장소">${s.place}</td></tr>`).join('');
+    };
+    $$('#subTabs button').forEach(b => b.onclick = () => {
+      $$('#subTabs button').forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.v);
+    });
+    draw('전체');
+  }
+})();

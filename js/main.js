@@ -46,7 +46,8 @@
   $('#btnClose').onclick = () => menu(false);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#allMenu').hidden) menu(false); });
 
-  $('#btnSearch').onclick = () => { scrollTo({top:0}); $('#q').focus({preventScroll:true}); };
+  $('#btnSearch').onclick = () => { if (!$('#q')) return toast('검색 기능은 개발 단계에서 연결됩니다.'); scrollTo({top:0}); $('#q').focus({preventScroll:true}); };
+  if ($('.hero')) {
   $('.search').onsubmit = e => { e.preventDefault(); toast('검색 기능은 개발 단계에서 연결됩니다.'); };
 
   /* 파트1 슬라이드 */
@@ -92,7 +93,7 @@
     const m = $('#month').value;
     const list = SCHEDULE.filter(s => (type === '전체' || s.type === type) && s.start.startsWith(m));
     $('#schList').innerHTML = list.length ? list.map(s =>
-      `<li><div class="top"><span class="type">${s.type}</span><span class="dday">${dday(s)}</span></div>
+      `<li class="t-${{'시·도':'local','국내':'nat','국제':'world'}[s.type]}"><div class="top"><span class="type">${s.type}</span><span class="dday">${dday(s)}</span></div>
        <b>${s.title}</b><span>${dot(s.start)} ~ ${dot(s.end)}</span><span>${s.place}</span></li>`
     ).join('') : '<li class="empty">해당 조건의 대회가 없습니다.</li>';
     $('#schList').scrollLeft = 0;
@@ -133,6 +134,8 @@
   banTimer = setInterval(() => { if (banOn && !banHold) banMove(1); }, 3500);
   banState();
 
+  }
+
   /* 스크롤 등장 효과 : [묶음, 대상, 효과(번갈아 적용), 간격ms] */
   if (!still && 'IntersectionObserver' in window) {
     const FX = [
@@ -144,33 +147,39 @@
       ['#schList', 'li', ['right'], 110],
       ['#galList', 'li', ['up','zoom'], 130],
       ['.ban-head', 'h2', ['sway'], 0],
-      ['#banList', 'li', ['right'], 130],
+      ['.ban-wrap', '.ban', ['rush'], 0],
+      ['.sub-body section', '.s-title,.block', ['left','up'], 100],
+      ['.family', '.half', ['left','right'], 0],
       ['.p-row', 'h3', ['left'], 0],
       ['.p-row ul', 'li', ['zoom'], 80],
       ['.foot-map .sitemap', '.map-col', ['up'], 110],
       ['.foot-info .inner', '.logo,address,.policy', ['left'], 100]
     ];
-    const jobs = new Map();
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      jobs.get(en.target).forEach(([el, name, delay]) => {
-        el.style.animationDelay = delay + 'ms';
-        el.classList.replace('fx-wait', 'fx-' + name);
-        el.addEventListener('animationend', function end(e){
-          if (e.target !== el) return;
-          el.classList.remove('fx-' + name); el.style.animationDelay = '';
-          el.removeEventListener('animationend', end);
-        });
-      });
-    }), {threshold:0, rootMargin:'0px 0px -60px 0px'});
+    /* 아래로 내려오면 실행, 위로 올라가 화면 밑으로 벗어나면 초기화 → 다시 내려오면 재실행 */
+    const jobs = new Map(), played = new Set();
     FX.forEach(([group, target, names, gap]) => $$(group).forEach(g => {
-      const list = [...g.querySelectorAll(target)].map((el, i) => {
-        el.classList.add('fx-wait');
-        return [el, names[i % names.length], i * gap];
-      });
-      jobs.set(g, (jobs.get(g) || []).concat(list));
+      jobs.set(g, (jobs.get(g) || []).concat([[target, names, gap]]));
     }));
-    jobs.forEach((_, g) => io.observe(g));
+    const each = (g, fn) => jobs.get(g).forEach(([target, names, gap]) =>
+      g.querySelectorAll(target).forEach((el, i) => fn(el, names[i % names.length], i * gap)));
+    const clear = el => {
+      [...el.classList].filter(c => c.startsWith('fx-')).forEach(c => el.classList.remove(c));
+      el.style.animationDelay = '';
+    };
+    const hide = g => each(g, el => { clear(el); el.classList.add('fx-wait'); });
+    document.addEventListener('animationend', e => {
+      if (e.animationName.startsWith('dj')) clear(e.target);
+    });
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      const g = en.target;
+      if (en.isIntersecting) {
+        if (played.has(g)) return;
+        played.add(g);
+        each(g, (el, name, delay) => { clear(el); el.style.animationDelay = delay + 'ms'; el.classList.add('fx-' + name); });
+      } else if (en.rootBounds && en.boundingClientRect.top >= en.rootBounds.bottom) {
+        played.delete(g); hide(g);
+      }
+    }), {threshold:0, rootMargin:'0px 0px -60px 0px'});
+    jobs.forEach((_, g) => { hide(g); io.observe(g); });
   }
 })();

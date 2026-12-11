@@ -90,7 +90,7 @@ address{font-style:normal}address em{display:inline-block;width:1px;height:11px;
 
 /* tablet / mobile */
 @media (max-width:1199px){
- nav{display:none}.util{margin-left:auto}
+ .head nav{display:none}.util{margin-left:auto}
 }
 @media (max-width:860px){
  .head,.gnb-top{height:68px}.head{height:68px}.logo b{font-size:18px}
@@ -120,7 +120,7 @@ address{font-style:normal}address em{display:inline-block;width:1px;height:11px;
  .hero{height:1048px}.hero .inner{padding-top:183px}
  .search{height:50px;border:3px solid #1d63bd;margin-bottom:49px}.search input{font-size:18px}.search button{font-size:16px;padding:0 20px}
  .copy{min-height:218px}.copy .en{font-size:26px}.copy h1{font-size:66px;line-height:1.2;margin-top:12px}
- .stats{margin:40px 0 44px}.stats li{width:162px;height:188px;padding:24px 8px 0}.stats svg{display:block;width:70px;height:70px;margin:0 auto 14px}
+ .stats{margin:40px 0 44px}.stats li{width:162px;height:188px;padding:24px 8px 0}.stats svg{display:block;width:70px;height:70px;margin:0 auto 14px}.stats svg.team{width:108px}
  .stats strong{font-size:27px;line-height:1.2}.stats span{font-size:18px;font-weight:700}
  .ctrl{gap:12px;font-size:22px}.ctrl button{width:48px;height:48px;border:2px solid #fff9}
  .sec{padding-top:100px}h2{font-size:38px}.lead{font-size:22px;margin:10px 0 28px}
@@ -147,10 +147,9 @@ address{font-style:normal}address em{display:inline-block;width:1px;height:11px;
 .m-intro{position:relative;padding:60px 24px 0 16px}.m-intro strong{display:block;font-size:30px;font-weight:800}
 .m-intro p{margin-top:22px;font-size:16px;color:var(--gray)}.m-intro svg{position:absolute;right:20px;bottom:0;width:200px}
 .m-cols{display:flex;gap:30px;padding:40px 0 0 40px}.m-col{flex:0 1 220px}
-.m-box{display:flex;align-items:center;height:60px;padding:0 20px;border:1px solid #c9ccd3;border-radius:6px;font-size:19px;font-weight:700;background:#fff}
+.m-box{display:flex;align-items:center;height:60px;padding:0 20px;border:1px solid #c9ccd3;border-radius:6px;font-size:19px;font-weight:700;background:#fff;cursor:default;user-select:none}
 .m-col ul{padding:18px 0 0 10px}.m-col li{position:relative;padding:0 0 9px 14px;font-size:16px;color:#55585f}
 .m-col li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:#9a9da5}
-.m-box:hover,.m-box:focus-visible{border-color:var(--blue);background:var(--blue);color:#fff}
 .m-col li a:hover{color:var(--blue);text-decoration:underline}
 
 /* ===== 메인 슬라이드 사진 ===== */
@@ -246,8 +245,19 @@ main,footer{overflow-x:clip}
 .fx-up{animation:djUp .85s ease-out backwards}
 .fx-zoom{animation:djZoom .75s ease-out backwards}
 .fx-sway{animation:djSway 1.1s ease-in-out backwards}
+.fx-rush{animation:djRush 1.4s cubic-bezier(.16,.84,.3,1) backwards}
+@keyframes djRush{0%{transform:translateX(100vw)}100%{transform:none}}
 @keyframes djLeft{0%{opacity:0;transform:translateX(-90px)}72%{opacity:1;transform:translateX(9px)}100%{transform:none}}
 @keyframes djRight{0%{opacity:0;transform:translateX(90px)}72%{opacity:1;transform:translateX(-9px)}100%{transform:none}}
 @keyframes djUp{0%{opacity:0;transform:translateY(64px)}100%{opacity:1;transform:none}}
 @keyframes djZoom{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.025)}100%{transform:none}}
 @keyframes djSway{0%{opacity:0;transform:translateX(-26px)}22%{opacity:1;transform:translateX(18px)}40%{transform:translateX(-12px)}58%{transform:translateX(8px)}76%{transform:translateX(-4px)}100%{opacity:1;transform:none}}
+
+/* 대회일정 구분 배경 */
+.sch>li.t-local{background:url(../images/sch_local.svg) right 70px top 18px/auto 43% no-repeat,linear-gradient(160deg,#fff 45%,#fdebe4)}
+.sch>li.t-nat{background:url(../images/sch_nat.svg) right 68px top 18px/auto 50% no-repeat,linear-gradient(160deg,#fff 45%,#e6effb)}
+.sch>li.t-world{background:url(../images/sch_world.svg) right 58px top 22px/auto 46% no-repeat,linear-gradient(160deg,#fff 45%,#e2f4f2)}
+/* 그림이 글자를 가리지 않도록 흰 막 */
+.sch>li:not(.empty){position:relative;isolation:isolate;overflow:hidden}
+.sch>li:not(.empty)::before{content:"";position:absolute;inset:0;z-index:-1;background:#ffffffa6}
+.sch .type{background:#fff;box-shadow:0 2px 8px #0b1f3f14}
