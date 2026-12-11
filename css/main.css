@@ -120,7 +120,7 @@ address{font-style:normal}address em{display:inline-block;width:1px;height:11px;
  .hero{height:1048px}.hero .inner{padding-top:183px}
  .search{height:50px;border:3px solid #1d63bd;margin-bottom:49px}.search input{font-size:18px}.search button{font-size:16px;padding:0 20px}
  .copy{min-height:218px}.copy .en{font-size:26px}.copy h1{font-size:66px;line-height:1.2;margin-top:12px}
- .stats{margin:40px 0 44px}.stats li{width:162px;height:188px;padding:24px 8px 0}.stats svg{display:block;width:70px;height:70px;margin:0 auto 14px}.stats svg.team{width:108px}
+ .stats{margin:40px 0 44px}.stats li{width:162px;height:188px;padding:24px 8px 0}.stats svg{display:block;width:70px;height:70px;margin:0 auto 14px}.stats svg.team{width:108px}.stats svg.man{fill:currentColor;stroke:none;width:80px}.stats svg.man.team{width:104px}
  .stats strong{font-size:27px;line-height:1.2}.stats span{font-size:18px;font-weight:700}
  .ctrl{gap:12px;font-size:22px}.ctrl button{width:48px;height:48px;border:2px solid #fff9}
  .sec{padding-top:100px}h2{font-size:38px}.lead{font-size:22px;margin:10px 0 28px}
@@ -168,6 +168,10 @@ address{font-style:normal}address em{display:inline-block;width:1px;height:11px;
 .q-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s}
 .q h3{position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:25px;text-shadow:0 2px 8px #0008;transition:left .5s;z-index:2}
 .q>svg{position:absolute;top:112px;left:50%;transform:translateX(-50%);width:92px;height:92px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:left .5s,top .5s;pointer-events:none}
+.q-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#061634b3,#06163438 55%,#06163480);transition:background .4s}
+.q:hover .q-bg::after,.q:focus-within .q-bg::after{background:linear-gradient(90deg,#061634d9,#061634a6)}
+.q-reg .q-bg{background-position:80% center}.q-apply .q-bg{background-position:88% center}.q-cert .q-bg{background-position:80% center}.q-rec .q-bg{background-position:66% center}
+.q>svg{filter:drop-shadow(0 2px 4px #000a)}
 .q-links{position:absolute;z-index:2;top:92px;left:200px;width:360px;display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;font-size:19px;font-weight:700;text-shadow:0 2px 6px #0009;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .2s,transform .4s,visibility .2s}
 .q-links a{display:inline-block;white-space:nowrap;border-bottom:2px solid transparent;transition:border-color .2s,transform .2s}
 .q-links a:hover{border-color:#fff;transform:translateX(5px)}
@@ -254,10 +258,10 @@ main,footer{overflow-x:clip}
 @keyframes djSway{0%{opacity:0;transform:translateX(-26px)}22%{opacity:1;transform:translateX(18px)}40%{transform:translateX(-12px)}58%{transform:translateX(8px)}76%{transform:translateX(-4px)}100%{opacity:1;transform:none}}
 
 /* 대회일정 구분 배경 */
-.sch>li.t-local{background:url(../images/sch_local.svg) right 70px top 18px/auto 43% no-repeat,linear-gradient(160deg,#fff 45%,#fdebe4)}
-.sch>li.t-nat{background:url(../images/sch_nat.svg) right 68px top 18px/auto 50% no-repeat,linear-gradient(160deg,#fff 45%,#e6effb)}
-.sch>li.t-world{background:url(../images/sch_world.svg) right 58px top 22px/auto 46% no-repeat,linear-gradient(160deg,#fff 45%,#e2f4f2)}
-/* 그림이 글자를 가리지 않도록 흰 막 */
-.sch>li:not(.empty){position:relative;isolation:isolate;overflow:hidden}
-.sch>li:not(.empty)::before{content:"";position:absolute;inset:0;z-index:-1;background:#ffffffa6}
-.sch .type{background:#fff;box-shadow:0 2px 8px #0b1f3f14}
+.sch .type{position:relative;isolation:isolate;overflow:hidden;width:110px;height:98px;display:grid;place-items:center;flex:none;padding:0;background-color:#fff;border:1px solid #dfe4ee;color:#0b1f3f;font-weight:800;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff}
+.sch .type::before{content:"";position:absolute;inset:7px;z-index:-1;background:center/contain no-repeat;opacity:.42;transition:opacity .28s,filter .28s}
+.sch>li.t-local .type{background-color:#fdeee8}.sch>li.t-local .type::before{background-image:url(../images/sch_local.svg)}
+.sch>li.t-nat .type{background-color:#eaf1fc}.sch>li.t-nat .type::before{background-image:url(../images/sch_nat.svg)}
+.sch>li.t-world .type{background-color:#e4f5f3}.sch>li.t-world .type::before{background-image:url(../images/sch_world.svg)}
+.sch>li:hover .type{background-color:var(--blue);color:#fff;text-shadow:0 1px 4px #0008}
+.sch>li:hover .type::before{filter:brightness(0) invert(1);opacity:.35}
