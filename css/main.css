@@ -303,3 +303,5 @@ main,footer{overflow-x:clip}
 .slide:nth-of-type(3n){transform-origin:85% 50%}
 .stats svg.man.team{width:136px}
 @media (prefers-reduced-motion:reduce){.slide,.slide.on{transform:none}}
+
+.stats svg.man{width:150px;height:86px}.stats svg.man.team{width:148px;height:86px}
