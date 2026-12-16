@@ -46,9 +46,7 @@
   $('#btnClose').onclick = () => menu(false);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#allMenu').hidden) menu(false); });
 
-  $('#btnSearch').onclick = () => { if (!$('#q')) return toast('검색 기능은 개발 단계에서 연결됩니다.'); scrollTo({top:0}); $('#q').focus({preventScroll:true}); };
   if ($('.hero')) {
-  $('.search').onsubmit = e => { e.preventDefault(); toast('검색 기능은 개발 단계에서 연결됩니다.'); };
 
   /* 파트1 슬라이드 */
   const slides = $$('.slide'), copies = $$('.copy');
@@ -56,7 +54,7 @@
   const show = n => {
     idx = (n + slides.length) % slides.length;
     slides.forEach((s,i) => s.classList.toggle('on', i === idx));
-    copies.forEach((c,i) => c.hidden = i !== idx);
+    if (copies.length > 1) copies.forEach((c,i) => c.hidden = i !== idx);
     $('#cur').textContent = '0' + (idx + 1);
   };
   const play = on => {
@@ -101,10 +99,14 @@
   const tabs = (id, fn) => $$(id + ' button').forEach(b => b.onclick = () => {
     $$(id + ' button').forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v);
   });
-  tabs('#newsTabs', news);
+  const MORE = {'전체':['community/notice.html','공지사항'],'공지사항':['community/notice.html','공지사항'],'대회일정':['match/schedule.html','대회일정'],'경기결과':['match/result.html','경기결과']};
+  const more = v => { const a = $('#newsMore'); a.href = MORE[v][0]; a.title = MORE[v][1] + ' 더보기 페이지 이동'; a.firstElementChild.textContent = MORE[v][1] + ' '; };
+  tabs('#newsTabs', v => { news(v); more(v); });
   tabs('#schTabs', v => { type = v; schedule(); });
   $('#month').onchange = schedule;
   news('전체'); schedule();
+  /* 등록된 대회일정이 없으면 대회일정 영역 전체를 숨깁니다 */
+  if (!SCHEDULE.length) $('#schBlock').hidden = true;
 
   /* 가로 슬라이드 버튼 */
   $$('[data-target]:not([data-target="banList"])').forEach(b => b.onclick = () => {
@@ -239,8 +241,8 @@
   const PLACE = [   // [섹션 번호, 모양, 위치, 색, 회전 방향·배율]
     [0, 'scope', 'left:-250px;top:0', '', .22],
     [1, 'target', 'right:-230px;top:30px', 'red', -.18],
-    [1, 'scope', 'left:-290px;bottom:0', 'teal', .15],
-    [2, 'target', 'left:-220px;top:40px', '', .2],
+    [2, 'scope', 'left:-290px;bottom:0', 'teal', .15],
+    [3, 'target', 'left:-220px;top:40px', '', .2],
     [3, 'scope', 'right:-250px;top:20px', 'red', -.24]
   ];
   const secs = document.querySelectorAll('.hero ~ .sec');

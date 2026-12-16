@@ -15,7 +15,7 @@
   /* 공지사항 / 자료실 */
   const board = $('[data-board]');
   if (board) {
-    const rows = NEWS.filter(n => board.dataset.board === 'archive' ? n.cat === '자료실' : n.cat !== '자료실');
+    const rows = board.dataset.board === 'archive' ? ARCHIVE : NEWS;
     const draw = q => {
       const list = rows.filter(n => n.title.includes(q));
       $('#count').textContent = list.length;
@@ -31,6 +31,7 @@
   if ($('#schBody')) {
     const draw = type => {
       const list = SCHEDULE.filter(s => type === '전체' || s.type === type);
+      if (!list.length) { $('#schBody').innerHTML = '<tr><td colspan="4">등록된 대회일정이 없습니다.</td></tr>'; return; }
       $('#schBody').innerHTML = list.map(s =>
         `<tr><td data-th="구분">${s.type}</td><td data-th="대회명">${s.title}</td><td data-th="기간">${dot(s.start)} ~ ${dot(s.end)}</td><td data-th="장소">${s.place}</td></tr>`).join('');
     };
