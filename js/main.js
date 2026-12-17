@@ -26,6 +26,7 @@
   /* 하위메뉴 열을 대메뉴 위치에 맞춤 */
   const gnbAlign = () => {
     const base = header.getBoundingClientRect().left;
+    header.style.setProperty('--gx', (items[0].getBoundingClientRect().left - base) + 'px');
     items.forEach(x => {
       const r = x.getBoundingClientRect();
       x.style.setProperty('--x', (r.left - base) + 'px');
@@ -76,6 +77,13 @@
   $$('.ctrl [data-dir]').forEach(b => b.onclick = () => show(idx + +b.dataset.dir));
   $('#play').onclick = () => play(!timer);
   play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* 첫 슬라이드 : 사진이 준비되면 확대 시작 (처음부터 .on 이라 그냥 두면 확대된 채로 뜸) */
+  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => $('.hero').classList.add('go')));
+  const first = new Image();
+  first.onload = first.onerror = go;
+  first.src = (slides[0].style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1] || '';
+  setTimeout(go, 1500);
 
   /* 파트3 새소식 */
   const dot = d => d.replaceAll('-', '.');

@@ -324,3 +324,27 @@ main,footer{overflow-x:clip}
  #header.open .gnb-item.on .mega{background:#fff}
  .m-intro{display:none}
 }
+
+/* ===== 첫 슬라이드 : 페이지가 열린 뒤 확대 시작 ===== */
+.hero:not(.go) .slide.on{transform:scale(1);transition:none}
+
+/* ===== 상단 메뉴 : 오른쪽 배치, 간격 확대 / 하위메뉴 : 구분선 없음, 글자 확대 ===== */
+@media (min-width:1200px){
+ .head{gap:24px}
+ .logo,.util{width:auto}
+ .gnb{justify-content:end;grid-template-columns:repeat(5,170px)}
+}
+@media (min-width:1200px) and (max-width:1439px){
+ .logo{gap:8px}.logo .mark{height:52px}.logo b{font-size:25px}.logo small{font-size:8px}
+ .head{gap:12px}
+ .gnb{grid-template-columns:repeat(5,150px)}.gnb-top{font-size:20px}
+}
+.m-intro{width:calc(var(--gx,600px) - 20px)}
+#header.open .gnb-item.on .mega{background:linear-gradient(90deg,#f6f6f7 calc(var(--gx,600px) - 20px),#fff 0)}
+.m-cols,.gnb-item:last-child .m-cols{border:0}
+.m-col li{font-size:18px}
+.m-col li a{padding:10px 3px}
+@media (max-width:1439px){
+ #header.open .gnb-item.on .mega{background:#fff}
+ .m-col li{font-size:17px}
+}
