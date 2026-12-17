@@ -23,7 +23,18 @@
 
   /* 상단 메가메뉴 : 올리는 즉시 열리고, 흰 영역(헤더+메뉴판)을 벗어나면 닫힘 */
   const header = $('#header'), gnb = $('.gnb'), items = $$('.gnb-item');
+  /* 하위메뉴 열을 대메뉴 위치에 맞춤 */
+  const gnbAlign = () => {
+    const base = header.getBoundingClientRect().left;
+    items.forEach(x => {
+      const r = x.getBoundingClientRect();
+      x.style.setProperty('--x', (r.left - base) + 'px');
+      x.style.setProperty('--w', r.width + 'px');
+    });
+  };
+  addEventListener('resize', gnbAlign);
   const gnbOpen = li => {
+    if (li) gnbAlign();
     header.classList.toggle('open', !!li);
     items.forEach(x => x.classList.toggle('on', x === li));
   };

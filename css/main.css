@@ -304,3 +304,23 @@ main,footer{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.slide,.slide.on{transform:none}}
 
 .stats svg.man{width:150px;height:86px}.stats svg.man.team{width:148px;height:86px}
+
+/* ===== 메가메뉴 : 모든 하위메뉴를 대메뉴 아래에 줄맞춰 표시 ===== */
+#header.open .gnb-item .mega{display:block;pointer-events:none;background:none;border-top-color:transparent;box-shadow:none}
+#header.open .gnb-item.on .mega{pointer-events:auto;border-top-color:#c9ccd3;box-shadow:0 14px 24px #0002;background:linear-gradient(90deg,#f6f6f7 calc(50% - 345px),#fff 0)}
+#header.open .gnb-item:not(.on) .m-intro{visibility:hidden}
+.m-inner{display:block;width:auto}
+.m-intro{position:absolute;left:0;top:0;bottom:0;width:calc(50% - 345px);padding:60px 16px 0 max(24px,50% - 530px)}
+.m-intro p{word-break:keep-all}
+.m-intro svg{right:10px;width:min(200px,100% - 20px)}
+.m-cols{position:absolute;z-index:2;top:0;bottom:0;left:var(--x);width:var(--w);display:block;padding:24px 0 0;pointer-events:auto;border-left:1px solid #eceef2;transition:background .2s}
+.gnb-item:last-child .m-cols{border-right:1px solid #eceef2}
+.gnb-item.on .m-cols{background:#f3f7fd}
+.m-col ul{padding:0}
+.m-col li{padding:0;font-size:15px;text-align:center}
+.m-col li::before{content:none}
+.m-col li a{display:block;padding:9px 3px;line-height:1.4;word-break:keep-all}
+@media (max-width:1439px){
+ #header.open .gnb-item.on .mega{background:#fff}
+ .m-intro{display:none}
+}
