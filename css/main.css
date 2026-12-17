@@ -348,3 +348,8 @@ main,footer{overflow-x:clip}
  #header.open .gnb-item.on .mega{background:#fff}
  .m-col li{font-size:17px}
 }
+
+/* ===== 하위메뉴 : 대메뉴 글자 왼쪽에 맞춤, 오버 배경 없음 ===== */
+.gnb-item.on .m-cols{background:none}
+.m-col li{text-align:left}
+.m-col li a{padding:10px 0 10px var(--tx,0px);white-space:nowrap}

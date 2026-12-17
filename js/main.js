@@ -31,6 +31,7 @@
       const r = x.getBoundingClientRect();
       x.style.setProperty('--x', (r.left - base) + 'px');
       x.style.setProperty('--w', r.width + 'px');
+      x.style.setProperty('--tx', (x.querySelector('.gnb-top span').getBoundingClientRect().left - r.left) + 'px');
     });
   };
   addEventListener('resize', gnbAlign);
