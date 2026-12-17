@@ -143,9 +143,8 @@ address{font-style:normal}address em{display:inline-block;width:1px;height:11px;
 .m-intro{position:relative;padding:60px 24px 0 16px}.m-intro strong{display:block;font-size:30px;font-weight:800}
 .m-intro p{margin-top:22px;font-size:16px;color:var(--gray)}.m-intro svg{position:absolute;right:20px;bottom:0;width:200px}
 .m-cols{display:flex;gap:30px;padding:40px 0 0 40px}.m-col{flex:0 1 220px}
-.m-box{display:flex;align-items:center;height:60px;padding:0 20px;border:1px solid #c9ccd3;border-radius:6px;font-size:19px;font-weight:700;background:#fff;cursor:default;user-select:none}
-.m-col ul{padding:18px 0 0 10px}.m-col li{position:relative;padding:0 0 9px 14px;font-size:16px;color:#55585f}
-.m-col li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:#9a9da5}
+.m-col ul{padding:30px 0 0 10px}.m-col li{position:relative;padding:0 0 14px 14px;font-size:17px;color:#55585f}
+.m-col li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;background:#9a9da5}
 .m-col li a:hover{color:var(--blue);text-decoration:underline}
 
 /* ===== 메인 슬라이드 사진 ===== */
