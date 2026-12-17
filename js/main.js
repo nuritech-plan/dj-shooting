@@ -74,7 +74,7 @@
     $('#play').textContent = on ? '❚❚' : '▶';
     $('#play').setAttribute('aria-label', on ? '자동재생 정지' : '자동재생 시작');
   };
-  $$('.ctrl [data-dir]').forEach(b => b.onclick = () => show(idx + +b.dataset.dir));
+  $$('.ctrl [data-dir]').forEach(b => b.onclick = () => { show(idx + +b.dataset.dir); if (timer) play(true); });
   $('#play').onclick = () => play(!timer);
   play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 

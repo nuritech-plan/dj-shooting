@@ -15,7 +15,7 @@
   /* 공지사항 / 자료실 */
   const board = $('[data-board]');
   if (board) {
-    const rows = board.dataset.board === 'archive' ? ARCHIVE : NEWS;
+    const rows = board.dataset.board === 'archive' ? ARCHIVE : NEWS.filter(n => n.cat === '공지사항');
     const draw = q => {
       const list = rows.filter(n => n.title.includes(q));
       $('#count').textContent = list.length;
