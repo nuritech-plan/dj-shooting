@@ -51,10 +51,6 @@ body.sub #header{background:#fff;color:var(--ink)}
 #subTabs{margin-bottom:16px}
 .g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 24px}.g-grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.g-grid b{display:block;margin-top:10px}.g-grid span{font-size:13px;color:var(--gray)}
 .more-link{text-align:right;margin-top:16px;font-weight:700;color:var(--blue)}
-.manager{margin-top:70px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border:1px solid #d5d8de;background:#f2f5f6;padding:22px 24px;font-size:15px}
-.manager em{display:inline-block;width:1px;height:12px;background:#c9ccd3;margin:0 18px}
-.family{display:grid;grid-template-columns:1fr 1fr}.half{display:flex;align-items:center;flex-wrap:wrap;gap:6px 26px;min-height:58px;padding:10px 30px;color:#fff;background:#14396d}.half.h2{background:#08807a}
-.half ul{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}.half li a::before{content:"• "}.half a:hover{text-decoration:underline}
 .officers table{table-layout:fixed}
 .officers tbody tr:nth-child(even){background:#f3f6fa}.officers tbody tr:hover{background:#e6eefb}
 .officers tbody tr.g{border-top:2px solid #9fb2d1}.officers td:nth-child(2){font-weight:700}
@@ -67,9 +63,8 @@ body.sub #header{background:#fff;color:var(--ink)}
 @media (max-width:860px){
  .page-title{font-size:27px}.sub-body{padding-top:36px}
  .crumb details{width:auto;flex:1}.crumb summary{padding:0 10px;font-size:13px}.crumb .home{width:44px}.crumb li a{padding:9px 10px;font-size:13px}
- .greet,.family{grid-template-columns:1fr}.photo-ph{max-width:240px}.steps{grid-template-columns:1fr 1fr}.g-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+ .greet{grid-template-columns:1fr}.photo-ph{max-width:240px}.steps{grid-template-columns:1fr 1fr}.g-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
  .history>li{grid-template-columns:1fr}.map-ph{height:260px}.c-top,.c-vice,.c-depts{column-gap:16px}.c-top .chief::before,.c-top .chief::after{width:16px}.c-top span,.c-vice span{font-size:14px}.c-top .chief{font-size:17px}.dept{padding:0 12px 10px}.c-depts::after{left:calc(25% - 4px);right:calc(25% - 4px)}.photo{max-width:240px;width:100%;margin:0 auto}.slogan{font-size:20px}
- .manager em{display:block;width:0;height:0;margin:0}
  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .tbl tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
  .tbl td{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 6px;text-align:right}
