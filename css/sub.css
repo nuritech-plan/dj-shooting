@@ -58,6 +58,11 @@ body.sub #header{background:#fff;color:var(--ink)}
 .officers table{table-layout:fixed}
 .officers tbody tr:nth-child(even){background:#f3f6fa}.officers tbody tr:hover{background:#e6eefb}
 .officers tbody tr.g{border-top:2px solid #9fb2d1}.officers td:nth-child(2){font-weight:700}
+.info{border-top:2px solid var(--ink)}.info>div{display:grid;grid-template-columns:180px 1fr;border-bottom:1px solid var(--line)}
+.info dt{background:var(--bg);font-weight:700;padding:16px 20px}.info dd{padding:16px 20px;font-weight:600}.info dd span{font-weight:400;color:#3b3e46;display:inline-block}
+.slogan.sp{margin-bottom:0}.slogan small{display:block;margin-top:6px;font-size:18px;font-weight:600;color:#3b3e46}
+.block,.slogan{word-break:keep-all;overflow-wrap:anywhere}
+.contact{display:flex;flex-wrap:wrap;gap:6px 32px;background:var(--bg);border-radius:12px;padding:20px 24px;margin-top:20px}.contact a{color:var(--blue);font-weight:700}.contact a:hover{text-decoration:underline}
 @media (min-width:1200px){.sub-main{padding-top:120px}body.sub #header{--hh:120px}}
 @media (max-width:860px){
  .page-title{font-size:27px}.sub-body{padding-top:36px}
@@ -73,4 +78,6 @@ body.sub #header{background:#fff;color:var(--ink)}
  .officers td{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}
  .officers td::before{text-align:left}
  .officers td:empty{display:none}
+ .info>div{grid-template-columns:90px 1fr}.info dt,.info dd{padding:12px 10px;font-size:15px}
+ .contact{flex-direction:column}.slogan small{font-size:14px}
 }
