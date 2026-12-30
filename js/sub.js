@@ -40,4 +40,21 @@
     });
     draw('전체');
   }
+
+  /* 사격장안내 : 지역·구분 선택 */
+  if ($('#rgBody')) {
+    const area = $('#rgArea'), type = $('#rgType');
+    RANGE_AREAS.forEach(v => area.add(new Option(v, v)));
+    RANGE_TYPES.forEach(v => type.add(new Option(v, v)));
+    const guns = ['권총 공기', '권총 실탄', '소총 공기', '소총 실탄', '산탄총'];
+    const draw = () => {
+      const list = RANGES.filter(r => (!area.value || r.area === area.value) && (!type.value || r.type === type.value));
+      $('#rgBody').innerHTML = list.length ? list.map(r =>
+        `<tr><td>${r.area}</td><td>${r.type}</td><td>${r.name}</td>${guns.map((g, i) =>
+          `<td>${r.guns[i] ? `<b aria-hidden="true">●</b><span class="sr">${g} 가능</span>` : ''}</td>`).join('')}<td class="tel">${r.tel}</td></tr>`
+      ).join('') : '<tr><td colspan="9">해당하는 사격장이 없습니다.</td></tr>';
+    };
+    area.onchange = type.onchange = draw;
+    draw();
+  }
 })();

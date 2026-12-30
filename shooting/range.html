@@ -27,7 +27,14 @@
 <main id="main" class="sub-main">
 <nav class="crumb" aria-label="현재 위치"><div class="inner"><a class="home" href="../index.html" aria-label="홈" title="메인 페이지 이동"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></a><details><summary>사격소개</summary><ul><li><a href="../about/intro.html" title="연맹소개 페이지 이동">연맹소개</a></li><li><a href="../shooting/events.html" aria-current=page title="사격소개 페이지 이동">사격소개</a></li><li><a href="../athletes/school.html" title="선수현황 페이지 이동">선수현황</a></li><li><a href="../match/schedule.html" title="대회정보 페이지 이동">대회정보</a></li><li><a href="../community/notice.html" title="커뮤니티 페이지 이동">커뮤니티</a></li></ul></details><details><summary>사격장안내</summary><ul><li><a href="../shooting/events.html" title="종목소개 페이지 이동">종목소개</a></li><li><a href="../shooting/range.html" aria-current=page title="사격장안내 페이지 이동">사격장안내</a></li><li><a href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="전국현황 새 창 열림">전국현황</a></li><li><a href="https://www.shooting.or.kr" target="_blank" rel="noopener" title="기록현황 새 창 열림">기록현황</a></li></ul></details></div></nav>
 <div class="inner sub-body"><h1 class="page-title">사격장안내</h1>
-<section><h3 class="s-title">사격장 안내</h3><div class="block"><div class="map-ph">사격장 전경 사진 / 지도 (자료 준비 후 등록)</div><div class="tbl"><table><caption class="sr">사격장 정보</caption><thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead><tbody><tr><td data-th="구분">명칭</td><td data-th="내용">입력 예정</td></tr><tr><td data-th="구분">주소</td><td data-th="내용">입력 예정</td></tr><tr><td data-th="구분">보유 사대</td><td data-th="내용">10m · 25m · 50m 사대 수 입력 예정</td></tr><tr><td data-th="구분">이용시간</td><td data-th="내용">입력 예정</td></tr><tr><td data-th="구분">문의</td><td data-th="내용">042-000-0000</td></tr></tbody></table></div></div></section><section><h3 class="s-title">안전 수칙</h3><div class="block"><ul class="dots"><li>총구는 항상 표적 방향을 향합니다.</li><li>사격 직전까지 방아쇠에 손가락을 걸지 않습니다.</li><li>사선에서는 사격장 지휘자의 지시를 따릅니다.</li><li>귀와 눈을 보호하는 장비를 착용합니다.</li></ul></div></section>
+<section><div class="block">
+<div class="rg-filter"><select id="rgArea" aria-label="지역 선택"><option value="">지역</option></select><select id="rgType" aria-label="구분 선택"><option value="">구분</option></select></div>
+<p class="rg-hint">표를 좌우로 밀면 전체 항목을 볼 수 있습니다.</p>
+<div class="ev rg" tabindex="0" role="region" aria-label="사격장 목록 표"><table><caption class="sr">사격장 목록</caption>
+<thead><tr><th scope="col" rowspan="2">지역</th><th scope="col" rowspan="2">구분</th><th scope="col" rowspan="2">기관명</th><th scope="colgroup" colspan="2">권총</th><th scope="colgroup" colspan="2">소총</th><th scope="col" rowspan="2">산탄총</th><th scope="col" rowspan="2">연락처</th></tr>
+<tr><th scope="col">공기</th><th scope="col">실탄</th><th scope="col">공기</th><th scope="col">실탄</th></tr></thead>
+<tbody id="rgBody"></tbody></table></div>
+</div></section>
 </div>
 </main>
 <!-- 파트6 : 하단 -->

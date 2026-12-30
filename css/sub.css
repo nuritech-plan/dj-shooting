@@ -59,6 +59,17 @@ body.sub #header{background:#fff;color:var(--ink)}
 .slogan.sp{margin-bottom:0}.slogan small{display:block;margin-top:6px;font-size:18px;font-weight:600;color:#3b3e46}
 .block,.slogan{word-break:keep-all;overflow-wrap:anywhere}
 .contact{display:flex;flex-wrap:wrap;gap:6px 32px;background:var(--bg);border-radius:12px;padding:20px 24px;margin-top:20px}.contact a{color:var(--blue);font-weight:700}.contact a:hover{text-decoration:underline}
+.ev-intro p{margin-bottom:18px;font-size:17px}
+.ev{overflow-x:auto;border-top:2px solid var(--ink)}.ev table{width:100%;min-width:680px;border-collapse:collapse;font-size:15px}
+.ev th,.ev td{border:1px solid var(--line);padding:12px 10px;text-align:center;vertical-align:middle}
+.ev tr>:first-child{border-left:0}.ev tr>:last-child{border-right:0}
+.ev thead th{background:var(--bg);font-weight:700}.ev tbody th{font-weight:700;background:#fafbfc}
+.ev .c1{width:120px}.ev .c2{width:80px}.ev .c3{width:70px}.ev .c5{width:80px}
+.ev .how{text-align:left}.ev .how li{position:relative;padding:2px 0 2px 12px}.ev .how li::before{content:"·";position:absolute;left:0;font-weight:800}
+.ev b{color:var(--blue)}.ev tbody b{font-size:17px}.ev tbody th{color:var(--ink)}
+.rg-hint{display:none;margin:0 0 8px;font-size:13px;color:var(--gray);text-align:right}
+.rg-filter{display:flex;gap:10px;margin-bottom:16px}.rg-filter select{min-width:160px}
+.rg table{min-width:760px}.rg thead{border-bottom:3px double var(--blue)}.rg .tel{white-space:nowrap}
 @media (min-width:1200px){.sub-main{padding-top:120px}body.sub #header{--hh:120px}}
 @media (max-width:860px){
  .page-title{font-size:27px}.sub-body{padding-top:36px}
@@ -75,4 +86,8 @@ body.sub #header{background:#fff;color:var(--ink)}
  .officers td:empty{display:none}
  .info>div{grid-template-columns:90px 1fr}.info dt,.info dd{padding:12px 10px;font-size:15px}
  .contact{flex-direction:column}.slogan small{font-size:14px}
+ .ev-intro p{font-size:15px}.ev table{font-size:13px}.ev th,.ev td{padding:8px 6px}.ev .c1{width:60px}.ev .c2{width:38px}.ev .c3{width:32px}.ev .c5{width:38px}
+ .ev:not(.rg) table{min-width:0;table-layout:fixed;font-size:12px}.ev:not(.rg) th,.ev:not(.rg) td{padding:8px 2px;overflow-wrap:anywhere}.ev:not(.rg) .how{padding:8px 4px}.ev:not(.rg) thead th{font-size:11px;padding-inline:0}.ev:not(.rg) .how li{padding-left:8px}
+ .rg-hint{display:block}
+ .rg-filter select{flex:1;min-width:0}
 }
